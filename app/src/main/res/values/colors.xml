@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="ic_launcher_background">#6D4C41</color>
+
+    <color name="brown_primary">#6D4C41</color>
+    <color name="brown_on_primary">#FFFFFF</color>
+    <color name="brown_container">#FFDBCF</color>
+    <color name="brown_on_container">#2C160D</color>
+    <color name="screen_background">#FFF8F6</color>
+    <color name="card_background">#F1E7E4</color>
+    <color name="text_secondary">#6B5E5A</color>
+</resources>

@@ -1,0 +1,44 @@
+<resources>
+    <string name="app_name">Книжная полка</string>
+
+    <string name="search_hint">Поиск по названию</string>
+    <string name="found_count">Найдено: %1$d из %2$d</string>
+    <string name="nothing_found">Книги не найдены</string>
+    <string name="add_book">Добавить книгу</string>
+
+    <string name="favorites">Избранное</string>
+    <string name="favorites_empty">Здесь пока пусто.\nОткройте книгу и нажмите ♥, чтобы добавить её в избранное.</string>
+
+    <string name="details_title">Карточка книги</string>
+    <string name="edit">Редактировать</string>
+    <string name="delete">Удалить</string>
+    <string name="genre">Жанр</string>
+    <string name="year">Год издания</string>
+    <string name="pages">Страниц</string>
+    <string name="description">Описание</string>
+    <string name="no_description">Описание не добавлено</string>
+    <string name="delete_title">Удалить книгу?</string>
+    <string name="delete_message">Книга «%1$s» будет удалена из базы.</string>
+    <string name="cancel">Отмена</string>
+
+    <string name="reading_title">Где я остановился</string>
+    <string name="reading_progress">Страница %1$d из %2$d (%3$d%%)</string>
+    <string name="reading_not_started">Ещё не начинал читать</string>
+    <string name="reading_finished">Книга прочитана 🎉</string>
+    <string name="reading_set_page">Отметить страницу</string>
+    <string name="reading_dialog_hint">Номер страницы</string>
+    <string name="save">Сохранить</string>
+
+    <string name="new_book">Новая книга</string>
+    <string name="editing">Редактирование</string>
+    <string name="field_title">Название *</string>
+    <string name="field_author">Автор *</string>
+    <string name="field_genre">Жанр</string>
+    <string name="field_year">Год *</string>
+    <string name="field_pages">Страниц *</string>
+    <string name="field_description">Описание</string>
+    <string name="button_add">Добавить</string>
+    <string name="button_save">Сохранить</string>
+    <string name="back">Назад</string>
+    <string name="close">Закрыть</string>
+</resources>

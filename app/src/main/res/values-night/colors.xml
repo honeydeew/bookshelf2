@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="brown_primary">#FFB59C</color>
+    <color name="brown_on_primary">#462A1F</color>
+    <color name="brown_container">#5F4034</color>
+    <color name="brown_on_container">#FFDBCF</color>
+    <color name="screen_background">#1A1110</color>
+    <color name="card_background">#2C2220</color>
+    <color name="text_secondary">#D8C2BC</color>
+</resources>
