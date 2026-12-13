@@ -20,6 +20,9 @@ data class BookFormUiState(
     val genre: String = "",
     val pages: String = "",
     val description: String = "",
+    val onlineUrl: String = "",
+    /** Ошибка в поле ссылки. */
+    val urlError: String? = null,
     val errors: BookFormErrors = BookFormErrors(),
     val isEditMode: Boolean = false,
     val isSaved: Boolean = false,
@@ -49,6 +52,7 @@ class BookFormViewModel(
                         genre = book.genre,
                         pages = book.pages.toString(),
                         description = book.description,
+                        onlineUrl = book.onlineUrl,
                     )
                 }
             }
@@ -61,12 +65,14 @@ class BookFormViewModel(
     fun onPagesChange(v: String) = _uiState.update { it.copy(pages = v.filter(Char::isDigit), errors = it.errors.copy(pages = null)) }
     fun onGenreChange(v: String) = _uiState.update { it.copy(genre = v) }
     fun onDescriptionChange(v: String) = _uiState.update { it.copy(description = v) }
+    fun onUrlChange(v: String) = _uiState.update { it.copy(onlineUrl = v, urlError = null) }
 
     fun save() {
         val s = _uiState.value
         val errors = BookValidator.validate(s.title, s.author, s.year, s.pages)
-        if (errors.hasErrors) {
-            _uiState.update { it.copy(errors = errors) }
+        val urlError = BookValidator.validateUrl(s.onlineUrl)
+        if (errors.hasErrors || urlError != null) {
+            _uiState.update { it.copy(errors = errors, urlError = urlError) }
             return
         }
         val book = Book(
@@ -77,6 +83,7 @@ class BookFormViewModel(
             genre = s.genre.trim().ifEmpty { "Без жанра" },
             pages = s.pages.trim().toInt(),
             description = s.description.trim(),
+            onlineUrl = s.onlineUrl.trim(),
             isFavorite = original?.isFavorite ?: false,
             // Закладка сохраняется при редактировании, но не больше нового числа страниц.
             currentPage = (original?.currentPage ?: 0).coerceAtMost(s.pages.trim().toInt()),

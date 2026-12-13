@@ -21,7 +21,7 @@
     <string name="delete_message">Книга «%1$s» будет удалена из базы.</string>
     <string name="cancel">Отмена</string>
 
-    <string name="reading_title">Где я остановился</string>
+    <string name="reading_title">Чтение</string>
     <string name="reading_progress">Страница %1$d из %2$d (%3$d%%)</string>
     <string name="reading_not_started">Ещё не начинал читать</string>
     <string name="reading_finished">Книга прочитана 🎉</string>
@@ -41,4 +41,56 @@
     <string name="button_save">Сохранить</string>
     <string name="back">Назад</string>
     <string name="close">Закрыть</string>
+
+    <string name="login_title">Вход</string>
+    <string name="login_subtitle">Войдите, чтобы открыть свою полку</string>
+    <string name="field_login">Логин</string>
+    <string name="field_password">Пароль</string>
+    <string name="field_password_confirm">Повторите пароль</string>
+    <string name="button_login">Войти</string>
+    <string name="no_account">Нет аккаунта? Зарегистрироваться</string>
+    <string name="register_title">Регистрация</string>
+    <string name="register_hint">Логин: 3–20 символов (латиница, цифры, _). Пароль: от 3 символов, без пробелов.</string>
+    <string name="button_register">Зарегистрироваться</string>
+    <string name="register_success">Аккаунт создан</string>
+    <string name="logout">Выйти</string>
+
+    <!-- Сессии чтения -->
+    <string name="reading_start">Начать чтение</string>
+    <string name="reading_finish">Закончить</string>
+    <string name="reading_now">Идёт чтение:</string>
+    <string name="reading_other_active">Сейчас идёт чтение «%1$s». Закончи его, чтобы начать эту книгу.</string>
+    <string name="finish_title">На какой странице остановился?</string>
+    <string name="finish_helper">Начал со страницы %1$d · всего %2$d</string>
+    <string name="finish_discard">Не сохранять</string>
+    <string name="session_saved">Сессия сохранена</string>
+    <string name="session_too_short">Сессия короче минуты не сохраняется</string>
+    <string name="sessions_title">Сессии чтения</string>
+    <string name="sessions_empty">Пока нет. Нажми «Начать чтение».</string>
+    <string name="forecast_empty">Прогноз появится после первой сессии чтения</string>
+    <string name="read_online">Читать онлайн</string>
+    <string name="no_browser">Не найден браузер, чтобы открыть ссылку</string>
+    <string name="field_url">Ссылка на книгу онлайн (необязательно)</string>
+    <string name="field_url_helper">Если пусто — откроется поиск книги на ЛитРес</string>
+
+    <!-- Статистика -->
+    <string name="stats">Статистика</string>
+    <string name="stats_streak_none">Серии пока нет — почитай сегодня</string>
+    <string name="stats_today_done">Сегодня уже читал ✓</string>
+    <string name="stats_today_risk">Сегодня ещё не читал — серия под угрозой</string>
+    <string name="stats_today_none">Сегодня ещё не читал</string>
+    <string name="stats_total">Всего</string>
+    <string name="stats_speed">Скорость по жанрам</string>
+    <string name="stats_speed_empty">Появится после первых сессий чтения</string>
+    <string name="stats_recent">Последние сессии</string>
+    <string name="stats_reminders">Напоминания</string>
+    <string name="stats_reminders_switch">Напоминать, если серия под угрозой</string>
+    <string name="stats_reminders_hint">Каждый день около 20:00 приложение проверяет, читал ли ты сегодня. Уведомление приходит, только если ещё не читал и есть серия, которую можно потерять.</string>
+    <string name="stats_check_now">Проверить сейчас</string>
+    <string name="reminder_not_needed">Напоминание не нужно: %1$s</string>
+    <string name="reminder_sent">Уведомление отправлено</string>
+    <string name="reminder_no_permission">Разреши уведомления в настройках телефона</string>
+    <string name="reminder_channel">Серия чтения</string>
+    <string name="reminder_title">Не потеряй серию из %1$s!</string>
+    <string name="reminder_text">Сегодня ты ещё не читал. Открой книгу хотя бы на пару страниц.</string>
 </resources>

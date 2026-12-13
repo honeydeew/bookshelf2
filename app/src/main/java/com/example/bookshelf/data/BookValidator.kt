@@ -44,6 +44,21 @@ object BookValidator {
         return if (page !in 0..totalPages) "Страница от 0 до $totalPages" else null
     }
 
+    /** Страница в конце сессии: не меньше начальной и не больше количества страниц. */
+    fun validateSessionEndPage(input: String, fromPage: Int, totalPages: Int): String? {
+        val page = input.trim().toIntOrNull() ?: return "Введите номер страницы"
+        return if (page !in fromPage..totalPages) "Страница от $fromPage до $totalPages" else null
+    }
+
+    /** Ссылка необязательна, но если указана — должна начинаться с http:// или https://. */
+    fun validateUrl(input: String): String? {
+        val url = input.trim()
+        if (url.isEmpty()) return null
+        val ok = (url.startsWith("http://") || url.startsWith("https://")) &&
+            runCatching { java.net.URI(url).host }.getOrNull()?.contains('.') == true
+        return if (ok) null else "Ссылка вида https://сайт.ru/..."
+    }
+
     /** Поиск по названию без учёта регистра. */
     fun filterByTitle(books: List<Book>, query: String): List<Book> {
         val q = query.trim()

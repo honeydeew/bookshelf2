@@ -11,4 +11,13 @@
         <item name="android:colorBackground">@color/screen_background</item>
         <item name="colorSurface">@color/screen_background</item>
     </style>
+
+    <!-- Заголовок раздела на экране статистики -->
+    <style name="StatsHeader">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginTop">20dp</item>
+        <item name="android:layout_marginBottom">6dp</item>
+        <item name="android:textAppearance">?attr/textAppearanceTitleMedium</item>
+    </style>
 </resources>

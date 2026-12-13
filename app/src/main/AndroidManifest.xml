@@ -1,6 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
+    <!-- Уведомления-напоминания о серии чтения (Android 13+) -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+
     <application
         android:name=".BookShelfApp"
         android:allowBackup="true"
@@ -11,20 +14,29 @@
         android:theme="@style/Theme.BookShelf">
 
         <!-- Главный экран: список книг -->
+        <!-- Первый экран: вход -->
         <activity
-            android:name=".ui.list.MainActivity"
-            android:exported="true">
+            android:name=".ui.auth.LoginActivity"
+            android:exported="true"
+            android:windowSoftInputMode="adjustResize">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+        <activity
+            android:name=".ui.auth.RegisterActivity"
+            android:windowSoftInputMode="adjustResize" />
+
+        <!-- Список книг -->
+        <activity android:name=".ui.list.MainActivity" />
 
         <activity android:name=".ui.details.BookDetailsActivity" />
         <activity
             android:name=".ui.form.BookFormActivity"
             android:windowSoftInputMode="adjustResize" />
         <activity android:name=".ui.favorites.FavoritesActivity" />
+        <activity android:name=".ui.stats.StatsActivity" />
     </application>
 
 </manifest>

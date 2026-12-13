@@ -88,7 +88,7 @@
                 </TableLayout>
             </com.google.android.material.card.MaterialCardView>
 
-            <!-- Закладка: на какой странице остановился -->
+            <!-- Чтение: прогресс, таймер, прогноз и сессии -->
             <com.google.android.material.card.MaterialCardView
                 style="@style/Widget.Material3.CardView.Filled"
                 android:layout_width="match_parent"
@@ -127,16 +127,100 @@
                         app:trackThickness="8dp"
                         tools:progress="37" />
 
-                    <com.google.android.material.button.MaterialButton
-                        android:id="@+id/setPageButton"
-                        style="@style/Widget.Material3.Button.TonalButton"
-                        android:layout_width="wrap_content"
+                    <!-- Скорость и прогноз -->
+                    <TextView
+                        android:id="@+id/forecastText"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="12dp"
+                        android:lineSpacingExtra="4dp"
+                        android:textAppearance="?attr/textAppearanceBodyMedium"
+                        tools:text="Скорость: 42 стр/ч\nОсталось примерно 3 ч 20 мин\nДочитаешь через 4 дня при текущем темпе" />
+
+                    <!-- Таймер идущей сессии -->
+                    <LinearLayout
+                        android:id="@+id/timerRow"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="12dp"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal"
+                        android:visibility="gone"
+                        tools:visibility="visible">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/reading_now"
+                            android:textColor="@color/text_secondary" />
+
+                        <Chronometer
+                            android:id="@+id/chronometer"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="8dp"
+                            android:textAppearance="?attr/textAppearanceHeadlineSmall"
+                            android:textColor="@color/brown_primary" />
+                    </LinearLayout>
+
+                    <TextView
+                        android:id="@+id/otherActiveText"
+                        android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="8dp"
-                        android:text="@string/reading_set_page"
-                        app:icon="@drawable/ic_bookmark" />
+                        android:textColor="@color/text_secondary"
+                        android:visibility="gone"
+                        tools:text="Сейчас идёт чтение «1984»" />
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:orientation="horizontal">
+
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/readButton"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/reading_start"
+                            app:icon="@drawable/ic_play" />
+
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/setPageButton"
+                            style="@style/Widget.Material3.Button.TextButton"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="8dp"
+                            android:text="@string/reading_set_page"
+                            app:icon="@drawable/ic_bookmark" />
+                    </LinearLayout>
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="12dp"
+                        android:text="@string/sessions_title"
+                        android:textAppearance="?attr/textAppearanceTitleSmall" />
+
+                    <TextView
+                        android:id="@+id/sessionsText"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:lineSpacingExtra="4dp"
+                        android:textColor="@color/text_secondary"
+                        tools:text="12 дек · 25 мин · стр. 40 → 62" />
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/onlineButton"
+                style="@style/Widget.Material3.Button.OutlinedButton"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:text="@string/read_online"
+                app:icon="@drawable/ic_open_in_new" />
 
             <TextView
                 android:layout_width="wrap_content"

@@ -1,6 +1,11 @@
 package com.example.bookshelf.ui.list
 
+import android.Manifest
 import android.content.Intent
+import android.content.pm.PackageManager
+import android.os.Build
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.core.content.ContextCompat
 import android.os.Bundle
 import android.view.View
 import androidx.activity.viewModels
@@ -14,6 +19,8 @@ import com.example.bookshelf.databinding.ActivityMainBinding
 import com.example.bookshelf.ui.BookAdapter
 import com.example.bookshelf.ui.EXTRA_BOOK_ID
 import com.example.bookshelf.ui.ViewModelFactory
+import com.example.bookshelf.ui.auth.LoginActivity
+import com.example.bookshelf.ui.stats.StatsActivity
 import com.example.bookshelf.ui.details.BookDetailsActivity
 import com.example.bookshelf.ui.favorites.FavoritesActivity
 import com.example.bookshelf.ui.form.BookFormActivity
@@ -25,10 +32,14 @@ class MainActivity : AppCompatActivity() {
     private lateinit var binding: ActivityMainBinding
     private val viewModel: BookListViewModel by viewModels { ViewModelFactory.Factory }
 
+    /** Запрос разрешения на уведомления (нужно для напоминаний на Android 13+). */
+    private val notificationPermission = registerForActivityResult(ActivityResultContracts.RequestPermission()) { }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         binding = ActivityMainBinding.inflate(layoutInflater)
         setContentView(binding.root)
+        askNotificationPermission()
 
         val adapter = BookAdapter { book ->
             startActivity(Intent(this, BookDetailsActivity::class.java).putExtra(EXTRA_BOOK_ID, book.id))
@@ -42,11 +53,24 @@ class MainActivity : AppCompatActivity() {
         }
 
         binding.toolbar.setOnMenuItemClickListener { item ->
-            if (item.itemId == R.id.action_favorites) {
-                startActivity(Intent(this, FavoritesActivity::class.java))
-                true
-            } else {
-                false
+            when (item.itemId) {
+                R.id.action_stats -> {
+                    startActivity(Intent(this, StatsActivity::class.java))
+                    true
+                }
+                R.id.action_favorites -> {
+                    startActivity(Intent(this, FavoritesActivity::class.java))
+                    true
+                }
+                R.id.action_logout -> {
+                    // Выход из аккаунта: возвращаемся на экран входа.
+                    startActivity(
+                        Intent(this, LoginActivity::class.java)
+                            .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)
+                    )
+                    true
+                }
+                else -> false
             }
         }
 
@@ -59,6 +83,14 @@ class MainActivity : AppCompatActivity() {
                     binding.emptyText.visibility = if (state.books.isEmpty()) View.VISIBLE else View.GONE
                 }
             }
+        }
+    }
+
+    private fun askNotificationPermission() {
+        if (Build.VERSION.SDK_INT >= 33 &&
+            ContextCompat.checkSelfPermission(this, Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED
+        ) {
+            notificationPermission.launch(Manifest.permission.POST_NOTIFICATIONS)
         }
     }
 }

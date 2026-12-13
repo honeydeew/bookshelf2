@@ -34,6 +34,7 @@ class BookFormActivity : AppCompatActivity() {
             yearInput.doAfterTextChanged { viewModel.onYearChange(it.toString()) }
             pagesInput.doAfterTextChanged { viewModel.onPagesChange(it.toString()) }
             descriptionInput.doAfterTextChanged { viewModel.onDescriptionChange(it.toString()) }
+            urlInput.doAfterTextChanged { viewModel.onUrlChange(it.toString()) }
             saveButton.setOnClickListener { viewModel.save() }
         }
 
@@ -51,6 +52,8 @@ class BookFormActivity : AppCompatActivity() {
                         yearInput.setIfDifferent(s.year)
                         pagesInput.setIfDifferent(s.pages)
                         descriptionInput.setIfDifferent(s.description)
+                        urlInput.setIfDifferent(s.onlineUrl)
+                        urlLayout.error = s.urlError
 
                         // Ошибки проверки показываются под полями.
                         titleLayout.error = s.errors.title

@@ -2,6 +2,7 @@ package com.example.bookshelf
 
 import com.example.bookshelf.data.Book
 import com.example.bookshelf.data.BookRepository
+import com.example.bookshelf.data.ReadingSession
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.map
@@ -25,8 +26,24 @@ class FakeBookRepository(initial: List<Book> = emptyList()) : BookRepository {
     override suspend fun updateBook(book: Book) =
         books.update { list -> list.map { if (it.id == book.id) book else it } }
 
-    override suspend fun deleteBook(book: Book) =
+    override suspend fun deleteBook(book: Book) {
         books.update { list -> list.filterNot { it.id == book.id } }
+        sessions.update { list -> list.filterNot { it.bookId == book.id } }
+    }
+
+    // --- сессии чтения ---
+    val sessions = MutableStateFlow<List<ReadingSession>>(emptyList())
+    private var nextSessionId = 1L
+
+    override fun getSessions(): Flow<List<ReadingSession>> = sessions.map { it.sortedByDescending { s -> s.startedAt } }
+    override fun getSessionsForBook(bookId: Long): Flow<List<ReadingSession>> =
+        getSessions().map { list -> list.filter { it.bookId == bookId } }
+    override suspend fun getSessionsOnce() = sessions.value
+    override suspend fun addSession(session: ReadingSession): Long {
+        val id = nextSessionId++
+        sessions.update { it + session.copy(id = id) }
+        return id
+    }
 }
 
 fun testBook(id: Long, title: String = "Книга $id", isFavorite: Boolean = false) = Book(

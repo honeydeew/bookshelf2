@@ -56,6 +56,9 @@ dependencies {
     implementation(libs.androidx.room.ktx)
     ksp(libs.androidx.room.compiler)
 
+    // Фоновые напоминания
+    implementation(libs.androidx.work.runtime.ktx)
+
     // Юнит-тесты
     testImplementation(libs.junit)
     testImplementation(libs.kotlinx.coroutines.test)
